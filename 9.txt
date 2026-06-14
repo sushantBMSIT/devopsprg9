@@ -1,0 +1,76 @@
+
+dir "C:\Program Files\Java"
+java --version
+
+
+ #####################################
+
+ 
+cd ..
+cd ..
+cd ..
+cd demo-project
+del pom.xml
+
+(
+
+echo plugins ^{
+
+echo     id 'java'
+
+echo ^}
+
+echo.
+
+echo group = 'com.example'
+
+echo version = '1.0-SNAPSHOT'
+
+echo.
+
+echo repositories ^{
+
+echo     mavenCentral^(^)
+
+echo ^}
+
+echo.
+
+echo dependencies ^{
+
+echo     testImplementation 'junit:junit:4.13.2'
+
+echo ^}
+
+echo.
+
+echo java ^{
+
+echo     sourceCompatibility = JavaVersion.VERSION_25 
+
+echo     targetCompatibility = JavaVersion.VERSION_25
+
+echo ^}
+
+echo.
+
+echo test ^{
+
+echo     useJUnit^(^)
+
+echo ^}
+
+) > build.gradle
+
+(
+
+echo rootProject.name = 'demo-project'
+
+) > settings.gradle
+
+type build.gradle
+echo.
+type settings.gradle
+gradle build
+gradle test
+ java -cp build/libs/demo-project-1.0-SNAPSHOT.jar com.example.App  
